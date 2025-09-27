@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library App</title>
+    <!-- {% load static %} -->
+    <link rel="stylesheet" href="{% static 'Library/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Books</h1>
+
+        {% for book in books %}
+            <div class="book">
+                <div class="book-title">{{ book.title }}</div>
+                <p><strong>Author:</strong> {{ book.author.name }}</p>
+                <p><strong>Published:</strong> {{ book.published }}</p>
+                <p><strong>Categories:</strong></p>
+                <p>
+                    {% for category in book.categories.all %}
+                        <span class="category-badge">{{ category.name }}</span>
+                    {% empty %}
+                        <span>No categories</span>
+                    {% endfor %}
+                </p>
+            </div>
+        {% empty %}
+            <p>No books available.</p>
+        {% endfor %}
+
+        <h2>📁 Categories</h2>
+        <ul>
+            {% for category in categories %}
+                <li>{{ category.name }}</li>
+            {% empty %}
+                <li>No categories found.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
